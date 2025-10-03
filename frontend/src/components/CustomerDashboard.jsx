@@ -218,15 +218,33 @@ const CustomerDashboard = () => {
               <p className="text-gray-600 mb-6">
                 Start your first manufacturing project by creating an RFQ
               </p>
-              <Link to="/rfq/new">
+              <div className="space-y-3">
+                <Link to="/rfq/new">
+                  <Button 
+                    className="bg-blue-600 hover:bg-blue-700 text-white btn-hover"
+                    data-testid="first-rfq-btn"
+                  >
+                    <Plus className="w-5 h-5 mr-2" />
+                    Create Your First RFQ
+                  </Button>
+                </Link>
+                <Link to="/rfq/simple">
+                  <Button 
+                    variant="outline"
+                    className="w-full border-gray-300 text-gray-700 hover:bg-gray-50"
+                    data-testid="simple-rfq-btn"
+                  >
+                    Quick RFQ (Simple Form)
+                  </Button>
+                </Link>
                 <Button 
-                  className="bg-blue-600 hover:bg-blue-700 text-white btn-hover"
-                  data-testid="first-rfq-btn"
+                  variant="ghost"
+                  className="w-full text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                  onClick={() => window.open('/manufacturing-guide', '_blank')}
                 >
-                  <Plus className="w-5 h-5 mr-2" />
-                  Create Your First RFQ
+                  Learn How to Create a Quote
                 </Button>
-              </Link>
+              </div>
             </CardContent>
           </Card>
         ) : (
