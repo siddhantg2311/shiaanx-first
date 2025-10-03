@@ -330,6 +330,42 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# Create demo users on startup
+@app.on_event("startup")
+async def create_demo_users():
+    try:
+        # Check if admin user exists
+        admin_exists = await db.users.find_one({"email": "admin@shiaanx.com"})
+        if not admin_exists:
+            admin_user = User(
+                email="admin@shiaanx.com",
+                full_name="Admin User",
+                company_name="ShiaanX",
+                role="admin"
+            )
+            admin_dict = admin_user.dict()
+            admin_dict["hashed_password"] = get_password_hash("admin123")
+            await db.users.insert_one(admin_dict)
+            logger.info("Demo admin user created: admin@shiaanx.com / admin123")
+
+        # Check if customer user exists  
+        customer_exists = await db.users.find_one({"email": "customer@shiaanx.com"})
+        if not customer_exists:
+            customer_user = User(
+                email="customer@shiaanx.com",
+                full_name="Demo Customer",
+                company_name="Demo Company",
+                phone="+1 (555) 123-4567",
+                role="customer"
+            )
+            customer_dict = customer_user.dict()
+            customer_dict["hashed_password"] = get_password_hash("customer123")
+            await db.users.insert_one(customer_dict)
+            logger.info("Demo customer user created: customer@shiaanx.com / customer123")
+            
+    except Exception as e:
+        logger.error(f"Error creating demo users: {e}")
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
