@@ -10,6 +10,7 @@ import RegisterPage from './components/RegisterPage';
 import CustomerDashboard from './components/CustomerDashboard';
 import AdminDashboard from './components/AdminDashboard';
 import RFQForm from './components/RFQForm';
+import EnhancedRFQForm from './components/EnhancedRFQForm';
 import { Toaster } from './components/ui/sonner';
 import { toast } from 'sonner';
 
@@ -159,6 +160,14 @@ function App() {
             />
             <Route 
               path="/rfq/new" 
+              element={
+                <ProtectedRoute>
+                  <EnhancedRFQForm />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/rfq/simple" 
               element={
                 <ProtectedRoute>
                   <RFQForm />
