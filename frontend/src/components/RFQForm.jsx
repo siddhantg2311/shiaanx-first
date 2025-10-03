@@ -332,9 +332,9 @@ const RFQForm = () => {
                     <SelectTrigger className="custom-input" data-testid="surface-finish-select">
                       <SelectValue placeholder="Select surface finish" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="z-50" data-testid="surface-finish-select-content">
                       {surfaceFinishes.map((finish) => (
-                        <SelectItem key={finish} value={finish}>
+                        <SelectItem key={finish} value={finish} data-testid={`surface-${finish.toLowerCase().replace(/\s+/g, '-')}`}>
                           {finish}
                         </SelectItem>
                       ))}
