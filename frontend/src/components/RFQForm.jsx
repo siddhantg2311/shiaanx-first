@@ -311,9 +311,9 @@ const RFQForm = () => {
                     <SelectTrigger className="custom-input" data-testid="material-select">
                       <SelectValue placeholder="Select material" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="z-50" data-testid="material-select-content">
                       {materials.map((material) => (
-                        <SelectItem key={material} value={material}>
+                        <SelectItem key={material} value={material} data-testid={`material-${material.toLowerCase().replace(/\s+/g, '-')}`}>
                           {material}
                         </SelectItem>
                       ))}
