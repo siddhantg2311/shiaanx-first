@@ -272,9 +272,9 @@ const RFQForm = () => {
                   <SelectTrigger className="custom-input" data-testid="process-select">
                     <SelectValue placeholder="Select manufacturing process" />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="cnc_machining">CNC Machining</SelectItem>
-                    <SelectItem value="3d_printing">3D Printing</SelectItem>
+                  <SelectContent className="z-50" data-testid="process-select-content">
+                    <SelectItem value="cnc_machining" data-testid="process-cnc">CNC Machining</SelectItem>
+                    <SelectItem value="3d_printing" data-testid="process-3d">3D Printing</SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.manufacturing_process && (
